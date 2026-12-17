@@ -93,7 +93,7 @@ test('review build: opt-in only, and never on Render', () => {
       spawnSync(process.execPath, [astro, 'build', '--outDir', out], {
         cwd: project,
         encoding: 'utf8',
-        env: { ...process.env, REVIEW_BUILD: '1', RENDER: '', ...extra },
+        env: { ...process.env, REVIEW_BUILD: '1', RENDER: '', VERCEL: '', ...extra },
       });
     const ok = run({});
     assert.equal(ok.status, 0, ok.stderr || ok.stdout);
@@ -103,6 +103,10 @@ test('review build: opt-in only, and never on Render', () => {
     rmSync(out, { recursive: true, force: true });
     const blocked = run({ RENDER: 'true' });
     assert.notEqual(blocked.status, 0, 'a review build must fail when RENDER is set');
+    const vercel = run({ VERCEL: '1' });
+    assert.equal(vercel.status, 0, vercel.stderr || vercel.stdout);
+    assert.ok(!existsSync(join(out, 'with-photos', 'index.html')), 'on Vercel REVIEW_BUILD is ignored');
+    assert.doesNotMatch(read(out, 'index.html'), /noindex|Review build|needs D2/);
   } finally {
     rmSync(out, { recursive: true, force: true });
   }

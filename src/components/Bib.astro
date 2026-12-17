@@ -1,6 +1,6 @@
 ---
-// A way to help, drawn as her "My goal" race bib. Until its form exists, the
-// band says "Coming soon" and the bib has no button. "Run with us" is the
+// A way to help, drawn as her "My goal" race bib. Until its form exists the
+// bib has no button (pages leave out bibs with neither a form nor a line). "Run with us" is the
 // raspberry bib.
 interface Props {
   title: string;
@@ -20,7 +20,7 @@ const external = href ? /^https?:/.test(href) : false;
 <article class:list={['bib', { 'bib--run': run, 'bib--wide': wide, 'bib--span3': span?.three, 'bib--span2': span?.two }]} id={id}>
   <div class="band">
     <span class="mark"><span class="pin" aria-hidden="true"></span>My goal</span>
-    {href ? <span class="pin" aria-hidden="true"></span> : <span class="status">Coming soon</span>}
+    <span class="pin" aria-hidden="true"></span>
   </div>
   <div class="bib-body">
     <h3 class="h3">{title}</h3>
@@ -71,14 +71,6 @@ const external = href ? /^https?:/.test(href) : false;
     align-items: center;
     gap: var(--space-12);
   }
-  .status {
-    padding: 2px var(--space-12);
-    border-radius: var(--radius-pill);
-    background: var(--white);
-    color: var(--navy);
-    text-transform: none;
-    white-space: nowrap;
-  }
   .pin {
     width: 10px;
     height: 10px;
@@ -123,9 +115,6 @@ const external = href ? /^https?:/.test(href) : false;
     }
     .band {
       font-size: 15px;
-    }
-    .status {
-      padding: 2px var(--space-8);
     }
   }
 </style>

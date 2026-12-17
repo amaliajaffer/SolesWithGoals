@@ -9,6 +9,9 @@ function reviewRequested(): boolean {
   if (env.RENDER) {
     throw new Error('REVIEW_BUILD=1 must never run on Render: the review build contains the with-photos version.');
   }
+  // Vercel hosts the public site: a REVIEW_BUILD set there (env or build command)
+  // is ignored, so the public URL always gets the launch build.
+  if (env.VERCEL) return false;
   return true;
 }
 

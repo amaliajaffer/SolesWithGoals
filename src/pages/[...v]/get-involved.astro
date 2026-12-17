@@ -16,9 +16,11 @@ export function getStaticPaths() {
 const { variant } = Astro.props as { variant: Variant };
 const forms = site.forms as Record<string, string | null>;
 const donateReady = site.confirmed.donate && site.confirmed.sop;
+// A bib shows once it has a form or at least a line to say; no empty cards.
+const roles = copy.involved.roles.filter((role) => forms[role.form] || role.text);
 // Phones pair the short bibs; the Fundraise bib counts only while it shows.
-const bibCount = copy.involved.roles.length + (showPending(donateReady) ? 1 : 0);
-const wide = wideOnPhone([...copy.involved.roles, ...(showPending(donateReady) ? [{ text: null }] : [])]);
+const bibCount = roles.length + (showPending(donateReady) ? 1 : 0);
+const wide = wideOnPhone([...roles, ...(showPending(donateReady) ? [{ text: null }] : [])]);
 // "Run with us" widens so the rows have no holes.
 const span = { three: bibCount % 3 === 2, two: bibCount % 2 === 1 };
 ---
@@ -29,7 +31,7 @@ const span = { three: bibCount % 3 === 2, two: bibCount % 2 === 1 };
   <section class="sec" aria-label="Ways to help">
     <div class="wrap bibs">
       {
-        copy.involved.roles.map((role, index) => (
+        roles.map((role, index) => (
           <Bib id={role.id} title={role.title} text={role.text} href={forms[role.form]} run={role.id === 'run'} wide={wide[index]} span={role.id === 'run' ? span : undefined} />
         ))
       }

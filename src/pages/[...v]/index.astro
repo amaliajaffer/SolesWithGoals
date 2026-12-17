@@ -4,7 +4,6 @@ import Beats from '../../components/Beats.astro';
 import TrackMedia from '../../components/TrackMedia.astro';
 import Gate from '../../components/Gate.astro';
 import Bib from '../../components/Bib.astro';
-import ComingSoon from '../../components/ComingSoon.astro';
 import Closing from '../../components/Closing.astro';
 import Art from '../../components/Art.astro';
 import Ribbon from '../../components/Ribbon.astro';
@@ -21,9 +20,11 @@ const { variant } = Astro.props as { variant: Variant };
 const photos = variant === 'photos';
 const forms = site.forms as Record<string, string | null>;
 const donateReady = site.confirmed.donate && site.confirmed.sop;
+// A bib shows once it has a form or at least a line to say; no empty cards.
+const roles = copy.involved.roles.filter((role) => forms[role.form] || role.text);
 // Phones pair the short bibs; the Fundraise bib counts only while it shows.
-const bibCount = copy.involved.roles.length + (showPending(donateReady) ? 1 : 0);
-const wide = wideOnPhone([...copy.involved.roles, ...(showPending(donateReady) ? [{ text: null }] : [])]);
+const bibCount = roles.length + (showPending(donateReady) ? 1 : 0);
+const wide = wideOnPhone([...roles, ...(showPending(donateReady) ? [{ text: null }] : [])]);
 // "Run with us" widens so the rows have no holes.
 const span = { three: bibCount % 3 === 2, two: bibCount % 2 === 1 };
 // The fourth pillar is hidden on the live site until SOP confirms, so count what shows.
@@ -113,7 +114,7 @@ const sopAndVenue = site.confirmed.sop && Boolean(site.event.date);
       {hasSignupRoute && <p class="body measure">{copy.involved.formNote}</p>}
       <div class="bibs">
         {
-          copy.involved.roles.map((role, index) => (
+          roles.map((role, index) => (
             <Bib title={role.title} text={role.text} href={forms[role.form]} run={role.id === 'run'} wide={wide[index]} span={role.id === 'run' ? span : undefined} />
           ))
         }
@@ -143,7 +144,6 @@ const sopAndVenue = site.confirmed.sop && Boolean(site.event.date);
           <a class="btn btn--outline self-start" href={link(variant, 'stories#why-i-run')}>Read “Why I run”</a>
         </div>
       </div>
-      <ComingSoon title={copy.stories.title} />
     </div>
   </section>
 
